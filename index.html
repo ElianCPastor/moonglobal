@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Moon Global — Cualquiera puede importar. También tú.</title>
+  <meta name="description" content="Te acompañamos a importar desde China, India y Europa hasta tu puerta en Perú. Cotiza en 2 minutos y sigue tu carga en vivo con Moon Track." />
+  <meta property="og:title" content="Moon Global — Cualquiera puede importar" />
+  <meta property="og:description" content="Tu primera importación está a un mensaje de distancia. Cotiza en 2 minutos." />
+  <meta property="og:image" content="assets/img/og.jpg" />
+  <meta property="og:type" content="website" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%23044F46'/%3E%3Cpath d='M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z' fill='%237FE0CB'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&family=Fraunces:ital,opsz,wght@1,9..144,300;1,9..144,400;1,9..144,500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body data-lang="es">
+
+  <!-- Preloader -->
+  <div class="preloader" id="preloader" aria-hidden="true">
+    <div class="preloader__moon">
+      <svg viewBox="0 0 24 24" width="56" height="56"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z" fill="#7FE0CB"/></svg>
+    </div>
+    <div class="preloader__bar"><span id="preloaderBar"></span></div>
+  </div>
+
+  <!-- Capas cinematográficas -->
+  <div class="grain" id="grain" aria-hidden="true"></div>
+  <canvas class="particles" id="particles" aria-hidden="true"></canvas>
+
+  <!-- Nav -->
+  <header class="nav" id="nav">
+    <a class="nav__brand" href="#top" aria-label="Moon Global">
+      <span class="nav__logo"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z" fill="#7FE0CB"/></svg></span>
+      <span class="nav__name">MOON<em>GLOBAL</em></span>
+    </a>
+    <nav class="nav__links" aria-label="principal">
+      <a href="#pasos" data-i18n="nav.how">Cómo funciona</a>
+      <a href="#servicios" data-i18n="nav.services">Servicios</a>
+      <a href="#moontrack" data-i18n="nav.track">Moon Track</a>
+      <a href="cotizador.html" data-i18n="nav.quote">Cotizador</a>
+      <a href="#contacto" class="nav__cta" data-i18n="nav.contact">Escríbenos</a>
+    </nav>
+    <div class="nav__lang" role="group" aria-label="Idioma">
+      <button class="lang-btn is-active" data-lang-btn="es">ES</button>
+      <span>/</span>
+      <button class="lang-btn" data-lang-btn="en">EN</button>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- ══════════ HERO profesional (video soleado de fondo) ══════════ -->
+    <section class="hero">
+      <div class="hero__media">
+        <video class="hero__video" autoplay muted loop playsinline preload="auto"
+               poster="assets/img/poster-hero.jpg" src="assets/video/hero.mp4"></video>
+        <div class="hero__scrim"></div>
+      </div>
+      <div class="hero__content">
+        <p class="hero__eyebrow" data-hero-in data-i18n="h.eyebrow">Agencia de carga internacional · Perú</p>
+        <h1 class="hero__title" data-hero-in>
+          <span data-i18n="h.t1">Cualquiera puede importar.</span><br />
+          <em class="accent accent--light" data-i18n="h.t2">También tú.</em>
+        </h1>
+        <p class="hero__sub" data-hero-in data-i18n="h.sub">Recogemos tu carga en China, India o Europa, la traemos al Perú y te la entregamos en tu puerta — contándote dónde está en cada momento del viaje.</p>
+        <div class="hero__actions" data-hero-in>
+          <a class="btn btn--sun" href="cotizador.html" data-i18n="h.cta1">Cotiza en 2 minutos</a>
+          <a class="btn btn--glass" href="https://wa.me/51987654321?text=Hola%20Moon%20Global%2C%20quiero%20importar" target="_blank" rel="noopener" data-i18n="h.cta2">Escríbenos por WhatsApp</a>
+        </div>
+        <div class="hero__stats" data-hero-in>
+          <div class="hstat"><b><span data-count="120">0</span>+</b><span data-i18n="h.s1">contenedores al año</span></div>
+          <div class="hstat"><b><span data-count="9">0</span></b><span data-i18n="h.s2">rutas hacia Callao</span></div>
+          <div class="hstat"><b data-i18n="h.s3b">Hoy</b><span data-i18n="h.s3">te respondemos la cotización</span></div>
+        </div>
+      </div>
+      <div class="hero__cue" aria-hidden="true"><span id="scrollPulse"></span></div>
+    </section>
+
+    <!-- ══════════ PAPEL · 3 PASOS ══════════ -->
+    <section class="paper" id="pasos">
+      <div class="paper__inner">
+        <p class="kicker" data-i18n="st.k">ASÍ DE SIMPLE</p>
+        <h2 class="paper__title"><span data-i18n="st.t">Tres pasos.</span> <em class="accent" data-i18n="st.ta">Cero estrés.</em></h2>
+        <div class="steps">
+          <article class="glass-card step" data-stagger>
+            <span class="step__n">1</span>
+            <h3 data-i18n="st.1t">Cuéntanos qué quieres traer</h3>
+            <p data-i18n="st.1p">Un mensaje de WhatsApp basta. Te decimos cuánto cuesta y cuánto demora — el mismo día.</p>
+          </article>
+          <article class="glass-card step" data-stagger>
+            <span class="step__n">2</span>
+            <h3 data-i18n="st.2t">Nosotros lo movemos</h3>
+            <p data-i18n="st.2p">Recogemos, embarcamos, vigilamos el viaje y hacemos la aduana. Tú sigues con tu negocio.</p>
+          </article>
+          <article class="glass-card step" data-stagger>
+            <span class="step__n">3</span>
+            <h3 data-i18n="st.3t">Lo recibes en tu puerta</h3>
+            <p data-i18n="st.3p">Y durante todo el camino sabes dónde está tu carga, sin perseguir a nadie.</p>
+          </article>
+        </div>
+        <p class="paper__note" data-stagger data-i18n="st.note">Desde un par de pallets hasta contenedores completos. Empresas grandes, bodegas chicas y primeras veces: todos importan igual de tranquilos.</p>
+      </div>
+      <div class="ticker" aria-hidden="true">
+        <div class="ticker__track" id="tickerTrack">
+          <span>QINGDAO</span><i>✦</i><span>NINGBO</span><i>✦</i><span>SHANGHÁI</span><i>✦</i><span>SHENZHEN</span><i>✦</i><span>NHAVA SHEVA</span><i>✦</i><span>MUNDRA</span><i>✦</i><span>GÉNOVA</span><i>✦</i><span>HAMBURGO</span><i>✦</i><span>CALLAO</span><i>✦</i>
+          <span>QINGDAO</span><i>✦</i><span>NINGBO</span><i>✦</i><span>SHANGHÁI</span><i>✦</i><span>SHENZHEN</span><i>✦</i><span>NHAVA SHEVA</span><i>✦</i><span>MUNDRA</span><i>✦</i><span>GÉNOVA</span><i>✦</i><span>HAMBURGO</span><i>✦</i><span>CALLAO</span><i>✦</i>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════ PAPEL · CAPÍTULO 1 (contenedor 3D) ══════════ -->
+    <section class="paper origin">
+      <div class="paper__inner paper__inner--split">
+        <div>
+          <p class="kicker" data-i18n="c1.k">CAPÍTULO 1 — EL ORIGEN</p>
+          <h2 class="paper__title paper__title--tight"><span data-i18n="c1.t">Tu carga empieza su viaje</span> <em class="accent" data-i18n="c1.ta">en buenas manos.</em></h2>
+          <p class="paper__text" data-i18n="c1.p">Antes de que el buque zarpe, nuestro equipo en origen ya hizo su trabajo:</p>
+          <ul class="feats">
+            <li data-stagger><b data-i18n="c1.f1t">Supervisamos el llenado</b><span data-i18n="c1.f1p">tu mercadería viaja bien estibada y protegida</span></li>
+            <li data-stagger><b data-i18n="c1.f2t">Revisamos los papeles</b><span data-i18n="c1.f2p">documentos y BL sin errores desde el día uno</span></li>
+            <li data-stagger><b data-i18n="c1.f3t">Confirmamos el zarpe</b><span data-i18n="c1.f3p">te avisamos apenas el contenedor sube a bordo</span></li>
+          </ul>
+        </div>
+        <div class="c3d" aria-hidden="true">
+          <div class="c3d__stage">
+            <div class="c3d__box" id="containerBox">
+              <div class="c3d__face c3d__face--front"></div>
+              <div class="c3d__face c3d__face--back"></div>
+              <div class="c3d__face c3d__face--left"></div>
+              <div class="c3d__face c3d__face--right"></div>
+              <div class="c3d__face c3d__face--top"></div>
+              <div class="c3d__face c3d__face--bottom"></div>
+            </div>
+          </div>
+          <div class="c3d__shadow"></div>
+          <p class="c3d__caption" data-i18n="c1.cap">Un 40HC da para ~60 m³ de mercadería</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════ PAPEL · MANIFIESTO ══════════ -->
+    <section class="paper paper--quote">
+      <p class="quote" data-quote>
+        <span data-i18n="q.1">Movemos contenedores, sí.</span><br />
+        <span data-i18n="q.2">Pero lo que de verdad movemos</span>
+        <em class="accent" data-i18n="q.3">es tu tranquilidad.</em>
+      </p>
+    </section>
+
+    <!-- ══════════ PELÍCULA · LA TRAVESÍA (scroll = play) ══════════ -->
+    <section class="scene" data-scene="travesia" data-pin="280">
+      <canvas class="scene__canvas" aria-hidden="true"></canvas>
+      <div class="scene__vignette"></div>
+      <div class="scene__bridge scene__bridge--top"></div>
+      <div class="scene__bridge scene__bridge--bottom"></div>
+
+      <div class="scene__phase" data-phase="0,0,0.30,0.40">
+        <p class="kicker kicker--light" data-i18n="c2.k">CAPÍTULO 2 — LA TRAVESÍA</p>
+        <h2 class="scene__big scene__big--md" data-i18n="c2.a">Zarpe confirmado. Te avisamos al instante.</h2>
+        <p class="scene__sub" data-i18n="c2.hint">Sigue deslizando — el viaje avanza contigo.</p>
+      </div>
+      <div class="scene__phase" data-phase="0.46,0.54,0.66,0.74">
+        <h2 class="scene__big scene__big--md" data-i18n="c2.b">Alta mar.</h2>
+        <p class="scene__sub" data-i18n="c2.bs">La posición del buque, en vivo, en tu celular.</p>
+      </div>
+      <div class="scene__phase" data-phase="0.80,0.88,2,2">
+        <h2 class="scene__mid" data-i18n="c2.c">¿Transbordo? Lo detectamos automáticamente.</h2>
+        <p class="scene__sub" data-i18n="c2.cs">Sin sorpresas al llegar.</p>
+      </div>
+
+      <div class="voyage" aria-hidden="true">
+        <span class="voyage__port" data-i18n="c2.from">Origen</span>
+        <div class="voyage__line"><span class="voyage__fill" id="voyageFill"></span><span class="voyage__ship" id="voyageShip">⛴</span></div>
+        <span class="voyage__port">Callao</span>
+      </div>
+    </section>
+
+    <!-- ══════════ PAPEL · SERVICIOS ══════════ -->
+    <section class="paper" id="servicios">
+      <div class="paper__inner">
+        <p class="kicker" data-i18n="sv.k">SERVICIOS</p>
+        <h2 class="paper__title"><span data-i18n="sv.t">Lo hacemos todo.</span> <em class="accent" data-i18n="sv.ta">Tú eliges cuánto.</em></h2>
+        <div class="services">
+          <article class="glass-card svc" data-stagger>
+            <div class="svc__img"><img loading="lazy" src="assets/img/svc-lcl.jpg" alt="" /></div>
+            <h3 data-i18n="sv.1t">Carga compartida (LCL)</h3>
+            <p data-i18n="sv.1p">¿Poco volumen? Compartes contenedor y pagas solo tu espacio. Así empiezan casi todos.</p>
+          </article>
+          <article class="glass-card svc" data-stagger>
+            <div class="svc__img"><img loading="lazy" src="assets/img/svc-fcl.jpg" alt="" /></div>
+            <h3 data-i18n="sv.2t">Contenedor completo (FCL)</h3>
+            <p data-i18n="sv.2p">Para pedidos grandes: un contenedor entero, solo para ti.</p>
+          </article>
+          <article class="glass-card svc" data-stagger>
+            <div class="svc__img"><img loading="lazy" src="assets/img/svc-aereo.jpg" alt="" /></div>
+            <h3 data-i18n="sv.3t">Por avión</h3>
+            <p data-i18n="sv.3p">Cuando el tiempo manda: en días, no semanas.</p>
+          </article>
+          <article class="glass-card svc" data-stagger>
+            <div class="svc__img"><img loading="lazy" src="assets/img/svc-aduanas.jpg" alt="" /></div>
+            <h3 data-i18n="sv.4t">Aduana incluida</h3>
+            <p data-i18n="sv.4p">Nosotros hablamos con la aduana. Tú no llenas ni un formulario.</p>
+          </article>
+          <article class="glass-card svc" data-stagger>
+            <div class="svc__img">
+              <video muted loop playsinline preload="none" data-lazy-video data-src="assets/video/ultima-milla.mp4" poster="assets/img/svc-milla.jpg"></video>
+            </div>
+            <h3 data-i18n="sv.5t">Hasta tu puerta</h3>
+            <p data-i18n="sv.5p">Lima o provincias, con cita coordinada contigo.</p>
+          </article>
+          <article class="glass-card svc" data-stagger>
+            <div class="svc__img"><img loading="lazy" src="assets/img/svc-seguro.jpg" alt="" /></div>
+            <h3 data-i18n="sv.6t">Carga asegurada</h3>
+            <p data-i18n="sv.6p">Protegida de puerta a puerta, para dormir tranquilo.</p>
+          </article>
+        </div>
+        <div class="services__cta" data-stagger>
+          <a class="btn btn--solid" href="cotizador.html" data-i18n="sv.cta">Calcula el precio de tu envío →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════ PELÍCULA · LA LLEGADA ══════════ -->
+    <section class="scene" data-scene="llegada" data-pin="240">
+      <canvas class="scene__canvas" aria-hidden="true"></canvas>
+      <div class="scene__vignette"></div>
+      <div class="scene__bridge scene__bridge--top"></div>
+      <div class="scene__bridge scene__bridge--bottom"></div>
+
+      <div class="scene__phase" data-phase="0,0,0.36,0.44">
+        <p class="kicker kicker--light" data-i18n="c3.k">CAPÍTULO 3 — LA LLEGADA</p>
+        <h2 class="scene__big scene__big--md" data-i18n="c3.a">Callao a la vista.</h2>
+      </div>
+      <div class="scene__phase" data-phase="0.50,0.58,0.72,0.80">
+        <h2 class="scene__mid" data-i18n="c3.b">Aduana sin dramas.</h2>
+        <p class="scene__sub" data-i18n="c3.bs">Todo queda listo antes de que el buque atraque.</p>
+      </div>
+      <div class="scene__phase" data-phase="0.84,0.92,2,2">
+        <h2 class="scene__mid" data-i18n="c3.c">Y de ahí — directo a tu puerta.</h2>
+      </div>
+    </section>
+
+    <!-- ══════════ PAPEL · MOON TRACK ══════════ -->
+    <section class="paper" id="moontrack">
+      <div class="paper__inner paper__inner--split">
+        <div>
+          <p class="kicker" data-i18n="tk.k">MOON TRACK</p>
+          <h2 class="paper__title paper__title--tight"><span data-i18n="tk.t">Sabrás dónde está.</span> <em class="accent" data-i18n="tk.ta">Siempre.</em></h2>
+          <p class="paper__text" data-i18n="tk.p">Un enlace por WhatsApp — sin apps, sin claves. Abres y ves el estado, el mapa y la fecha estimada de llegada. Y si algo cambia en el camino, una persona (no un robot) te escribe primero para explicártelo.</p>
+          <ul class="feats">
+            <li data-stagger><b data-i18n="tk.f1t">Nada que instalar</b><span data-i18n="tk.f1p">un toque en el enlace y listo</span></li>
+            <li data-stagger><b data-i18n="tk.f2t">Mapa en vivo</b><span data-i18n="tk.f2p">la posición real del buque</span></li>
+            <li data-stagger><b data-i18n="tk.f3t">Personas reales</b><span data-i18n="tk.f3p">si hay novedades, te escribimos nosotros</span></li>
+          </ul>
+        </div>
+        <figure class="phone" data-float>
+          <img loading="lazy" src="assets/img/moon-track.jpg" alt="Moon Track en un teléfono" />
+        </figure>
+      </div>
+      <div class="paper__inner">
+        <figure class="mapband" data-stagger>
+          <img loading="lazy" src="assets/img/mapa-rutas-v3.jpg" alt="Rutas de Asia, India y Europa hacia Callao" />
+          <figcaption data-i18n="tk.map">De 9 puertos del mundo, directo a Callao.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ══════════ CIERRE + CONTACTO (simple y cálido) ══════════ -->
+    <section class="closing" id="contacto">
+      <div class="closing__card glass-card" data-stagger>
+        <span class="closing__moon"><svg viewBox="0 0 24 24" width="40" height="40"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z" fill="#7FE0CB"/></svg></span>
+        <h2 class="closing__title"><span data-i18n="cl.t">Tu primera importación está</span> <em class="accent" data-i18n="cl.ta">a un mensaje de distancia.</em></h2>
+        <p class="closing__sub" data-i18n="cl.p">Cuéntanos qué quieres traer y te respondemos hoy con una propuesta clara, en soles y sin letra chica.</p>
+        <div class="closing__actions">
+          <a class="btn btn--wa" href="https://wa.me/51987654321?text=Hola%20Moon%20Global%2C%20quiero%20importar%20y%20no%20s%C3%A9%20por%20d%C3%B3nde%20empezar" target="_blank" rel="noopener">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2Zm5.4 14.1c-.2.7-1.3 1.3-1.9 1.4-.5.1-1.1.1-1.8-.1-2.6-.8-4.9-2.7-6.3-5.1-.6-1-.9-2-.9-2.7 0-.9.5-1.6.9-1.9.3-.3.7-.4 1-.4h.5c.3 0 .5 0 .7.5l.9 2.1c.1.2.1.4 0 .6l-.5.7c-.2.2-.3.4-.1.7.5.9 1.9 2.3 3.3 2.9.3.1.5.1.7-.1l.8-.9c.2-.2.4-.3.7-.2l2 .9c.4.2.6.3.6.5 0 .1 0 .6-.6 1.1Z"/></svg>
+            <span data-i18n="cl.cta1">Escríbenos por WhatsApp</span>
+          </a>
+          <a class="btn btn--outline" href="mailto:operaciones@moonglobal.pe">operaciones@moonglobal.pe</a>
+          <a class="btn btn--outline" href="cotizador.html" data-i18n="cl.cta2">O cotiza tú mismo en 2 min</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer__brand">
+      <span class="nav__logo"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z" fill="#7FE0CB"/></svg></span>
+      <span>MOON GLOBAL LOGISTICS S.A.C.</span>
+    </div>
+    <div class="footer__meta">
+      <span data-i18n="ft.city">Lima — Callao, Perú</span>
+      <span>·</span>
+      <a href="https://wa.me/51987654321">+51 987 654 321</a>
+      <span>·</span>
+      <a href="mailto:operaciones@moonglobal.pe">operaciones@moonglobal.pe</a>
+    </div>
+    <p class="footer__moon" data-i18n="ft.moon">Guiados por la luna desde 2024 🌙</p>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

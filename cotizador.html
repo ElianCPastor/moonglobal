@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Cotizador — Moon Global</title>
+  <meta name="description" content="Calcula en 2 minutos cuánto cuesta aproximadamente importar tu carga a Perú: marítimo compartido, contenedor completo o aéreo." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%23044F46'/%3E%3Cpath d='M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z' fill='%237FE0CB'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Fraunces:ital,opsz,wght@1,9..144,300;1,9..144,400;1,9..144,500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body data-lang="es">
+
+  <header class="nav is-scrolled" id="nav">
+    <a class="nav__brand" href="index.html" aria-label="Moon Global">
+      <span class="nav__logo"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z" fill="#7FE0CB"/></svg></span>
+      <span class="nav__name">MOON<em>GLOBAL</em></span>
+    </a>
+    <nav class="nav__links" aria-label="principal">
+      <a href="index.html#pasos" data-i18n="nav.how">Cómo funciona</a>
+      <a href="index.html#servicios" data-i18n="nav.services">Servicios</a>
+      <a href="index.html#moontrack" data-i18n="nav.track">Moon Track</a>
+      <a href="index.html#contacto" class="nav__cta" data-i18n="nav.contact">Escríbenos</a>
+    </nav>
+    <div class="nav__lang" role="group" aria-label="Idioma">
+      <button class="lang-btn is-active" data-lang-btn="es">ES</button>
+      <span>/</span>
+      <button class="lang-btn" data-lang-btn="en">EN</button>
+    </div>
+  </header>
+
+  <main class="quoter">
+    <div class="quoter__head">
+      <p class="kicker" data-i18n="qt.k">COTIZADOR EXPRESS</p>
+      <h1 class="quoter__title"><span data-i18n="qt.t">¿Cuánto costaría traer</span> <em class="accent" data-i18n="qt.ta">tu carga?</em></h1>
+      <p class="quoter__sub" data-i18n="qt.sub">Responde estas preguntas y te damos un precio aproximado al instante. Sin compromiso, sin registrarte.</p>
+    </div>
+
+    <form class="glass-card quoter__form" id="quoteForm" novalidate>
+      <div class="qfield">
+        <label data-i18n="qt.q1">¿Qué quieres hacer?</label>
+        <div class="qopts">
+          <label class="qopt"><input type="radio" name="mode" value="import" checked /><span data-i18n="qt.q1a">Importar a Perú</span></label>
+          <label class="qopt"><input type="radio" name="mode" value="export" /><span data-i18n="qt.q1b">Exportar desde Perú</span></label>
+        </div>
+      </div>
+
+      <div class="qfield">
+        <label id="originLabel" data-i18n="qt.q2">¿Desde dónde viene?</label>
+        <div class="qopts">
+          <label class="qopt"><input type="radio" name="origin" value="china" checked /><span>China<em data-i18n="qt.q2a">Qingdao · Ningbo · Shanghái · Shenzhen</em></span></label>
+          <label class="qopt"><input type="radio" name="origin" value="india" /><span>India<em data-i18n="qt.q2b">Nhava Sheva · Mundra</em></span></label>
+          <label class="qopt"><input type="radio" name="origin" value="europa" /><span>Europa<em data-i18n="qt.q2c">Génova · Hamburgo</em></span></label>
+        </div>
+      </div>
+
+      <div class="qfield">
+        <label data-i18n="qt.q3">¿Cómo viaja tu carga?</label>
+        <div class="qopts">
+          <label class="qopt"><input type="radio" name="ship" value="lcl" checked /><span data-i18n="qt.q3a">Marítimo compartido<em data-i18n="qt.q3a2">LCL — pagas solo tu espacio</em></span></label>
+          <label class="qopt"><input type="radio" name="ship" value="fcl20" /><span data-i18n="qt.q3b">Contenedor 20'<em data-i18n="qt.q3b2">FCL — hasta ~28 m³</em></span></label>
+          <label class="qopt"><input type="radio" name="ship" value="fcl40" /><span data-i18n="qt.q3c">Contenedor 40' HC<em data-i18n="qt.q3c2">FCL — hasta ~60 m³</em></span></label>
+          <label class="qopt"><input type="radio" name="ship" value="air" /><span data-i18n="qt.q3d">Aéreo<em data-i18n="qt.q3d2">para lo urgente</em></span></label>
+        </div>
+      </div>
+
+      <div class="qrow" id="cargoRow">
+        <div class="qfield">
+          <label for="weight" data-i18n="qt.q4">Peso total (kg)</label>
+          <input type="number" id="weight" min="1" max="30000" step="1" placeholder="500" inputmode="numeric" />
+        </div>
+        <div class="qfield" id="volumeField">
+          <label for="volume" data-i18n="qt.q5">Volumen total (m³)</label>
+          <input type="number" id="volume" min="0.1" max="70" step="0.1" placeholder="2.5" inputmode="decimal" />
+          <small data-i18n="qt.q5h">¿No lo sabes? Largo × ancho × alto de tus bultos, en metros.</small>
+        </div>
+      </div>
+
+      <div class="qrow">
+        <div class="qfield">
+          <label for="value" data-i18n="qt.q6">Valor de la mercadería (USD, opcional)</label>
+          <input type="number" id="value" min="0" step="100" placeholder="10000" inputmode="numeric" />
+          <small data-i18n="qt.q6h">Lo usamos solo para estimar los impuestos de aduana.</small>
+        </div>
+        <div class="qfield">
+          <label for="dest" data-i18n="qt.q7">Entrega final</label>
+          <select class="qselect" id="dest">
+            <option value="lima" data-i18n="qt.q7a">Lima y Callao</option>
+            <option value="prov" data-i18n="qt.q7b">Provincias</option>
+          </select>
+        </div>
+      </div>
+
+      <p class="qerror" id="quoteError" data-i18n="qt.err">Revisa el peso y el volumen para poder calcular.</p>
+      <button type="submit" class="btn btn--sun quoter__submit" data-i18n="qt.go">Calcular precio aproximado</button>
+    </form>
+
+    <section class="glass-card qresult" id="quoteResult" aria-live="polite">
+      <p class="qresult__range"><b id="resultRange">—</b></p>
+      <p class="qresult__label" data-i18n="qt.rlabel">PRECIO REFERENCIAL PUERTA A PUERTA (USD)</p>
+      <div class="qresult__rows" id="resultRows"></div>
+      <p class="qresult__note" data-i18n="qt.rnote">Es un estimado referencial: la tarifa final depende de la naviera, la temporada y tu producto (el arancel varía entre 0 % y 11 %). Te confirmamos el precio exacto el mismo día, sin compromiso.</p>
+      <div class="qresult__actions">
+        <a class="btn btn--wa" id="resultWa" href="#" target="_blank" rel="noopener">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2Zm5.4 14.1c-.2.7-1.3 1.3-1.9 1.4-.5.1-1.1.1-1.8-.1-2.6-.8-4.9-2.7-6.3-5.1-.6-1-.9-2-.9-2.7 0-.9.5-1.6.9-1.9.3-.3.7-.4 1-.4h.5c.3 0 .5 0 .7.5l.9 2.1c.1.2.1.4 0 .6l-.5.7c-.2.2-.3.4-.1.7.5.9 1.9 2.3 3.3 2.9.3.1.5.1.7-.1l.8-.9c.2-.2.4-.3.7-.2l2 .9c.4.2.6.3.6.5 0 .1 0 .6-.6 1.1Z"/></svg>
+          <span data-i18n="qt.rcta">Confirmar por WhatsApp</span>
+        </a>
+        <a class="btn btn--outline" href="index.html" data-i18n="qt.rback">Volver al inicio</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer__brand">
+      <span class="nav__logo"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z" fill="#7FE0CB"/></svg></span>
+      <span>MOON GLOBAL LOGISTICS S.A.C.</span>
+    </div>
+    <div class="footer__meta">
+      <span data-i18n="ft.city">Lima — Callao, Perú</span>
+      <span>·</span>
+      <a href="https://wa.me/51987654321">+51 987 654 321</a>
+      <span>·</span>
+      <a href="mailto:operaciones@moonglobal.pe">operaciones@moonglobal.pe</a>
+    </div>
+    <p class="footer__moon" data-i18n="ft.moon">Guiados por la luna desde 2024 🌙</p>
+  </footer>
+
+  <script src="js/i18n.js"></script>
+  <script src="js/cotizador.js"></script>
+</body>
+</html>
