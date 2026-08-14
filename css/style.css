@@ -89,8 +89,9 @@ em.accent, .accent {
 .nav__brand { display: flex; align-items: center; gap: 10px; }
 .nav__logo {
   display: inline-flex; align-items: center; justify-content: center;
-  width: 34px; height: 34px; border-radius: 10px; background: var(--deep); flex-shrink: 0;
+  width: 36px; height: 36px; flex-shrink: 0;
 }
+.nav__logo img { width: 100%; height: auto; display: block; }
 .nav__name { font-weight: 800; letter-spacing: 0.14em; font-size: 14px; color: var(--ink); transition: color 0.3s; }
 .nav__name em { font-style: normal; color: var(--mint); font-weight: 500; }
 .nav__links { display: flex; gap: 24px; margin-left: auto; align-items: center; }
@@ -172,7 +173,8 @@ em.accent, .accent {
 .hero__stats { display: flex; gap: 36px; flex-wrap: wrap; }
 .hstat { display: flex; flex-direction: column; gap: 2px; }
 .hstat b { font-size: 26px; font-weight: 800; color: var(--mint); letter-spacing: -0.02em; }
-.hstat span { font-size: 13px; color: rgba(255, 255, 255, 0.85); font-weight: 600; }
+.hstat b span { font: inherit; color: inherit; }
+.hstat > span { font-size: 13px; color: rgba(255, 255, 255, 0.85); font-weight: 600; }
 .hero__cue { position: absolute; bottom: 26px; left: 50%; transform: translateX(-50%); z-index: 2; }
 .hero__cue span { display: block; width: 1.5px; height: 46px; background: linear-gradient(rgba(255,255,255,0.9), transparent); transform-origin: top; }
 
@@ -355,7 +357,7 @@ em.accent, .accent {
   display: flex; justify-content: center;
 }
 .closing__card { max-width: 860px; width: 100%; text-align: center; padding: clamp(44px, 6vw, 72px); }
-.closing__moon { display: inline-flex; padding: 14px; border-radius: 20px; background: var(--deep); margin-bottom: 24px; }
+.closing__moon { display: inline-flex; margin-bottom: 20px; }
 .closing__title { font-size: clamp(30px, 4.4vw, 54px); font-weight: 800; letter-spacing: -0.025em; line-height: 1.12; margin-bottom: 16px; }
 .closing__sub { font-size: 16.5px; color: var(--ink-soft); line-height: 1.7; max-width: 560px; margin: 0 auto 34px; }
 .closing__actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
@@ -366,7 +368,7 @@ em.accent, .accent {
   padding: 48px 36px 42px; text-align: center;
   display: flex; flex-direction: column; gap: 14px; align-items: center;
 }
-.footer .nav__logo { background: rgba(255, 255, 255, 0.1); }
+
 .footer__brand { display: flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 800; letter-spacing: 0.16em; }
 .footer__meta { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; font-size: 13.5px; color: var(--mint-soft); }
 .footer__meta a:hover { color: var(--mint); }
