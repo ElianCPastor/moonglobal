@@ -234,6 +234,8 @@
     /* Contadores del hero (arrancan al cargar) */
     document.querySelectorAll("[data-count]").forEach((el) => {
       const target = Number(el.dataset.count);
+      const decimals = Number(el.dataset.decimals || 0);
+      const step = 1 / 10 ** decimals;
       gsap.fromTo(
         el,
         { innerText: 0 },
@@ -242,9 +244,9 @@
           duration: 1.6,
           delay: 0.5,
           ease: "power2.out",
-          snap: { innerText: 1 },
+          snap: { innerText: step },
           onUpdate() {
-            el.innerText = Math.round(Number(el.innerText)).toLocaleString("es-PE");
+            el.innerText = Number(el.innerText).toFixed(decimals);
           },
         },
       );

@@ -211,7 +211,7 @@
       ` · ${s.dest === "prov" ? t("qt.q7b") : "Lima"}. ` +
       `${t("qt.waMsg2")} ${fmt(r.low)}–${fmt(r.high)}.`;
     document.getElementById("resultWa").href =
-      "https://wa.me/51987654321?text=" + encodeURIComponent(msg);
+      "https://wa.me/51918264315?text=" + encodeURIComponent(msg);
 
     resultEl.classList.add("is-visible");
     resultEl.scrollIntoView({ behavior: "smooth", block: "start" });

@@ -171,10 +171,10 @@ em.accent, .accent {
 }
 .hero__actions { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 44px; }
 .hero__stats { display: flex; gap: 36px; flex-wrap: wrap; }
-.hstat { display: flex; flex-direction: column; gap: 2px; }
-.hstat b { font-size: 26px; font-weight: 800; color: var(--mint); letter-spacing: -0.02em; }
+.hstat { display: flex; flex-direction: column; gap: 4px; max-width: 250px; }
+.hstat b { font-size: 26px; font-weight: 800; color: var(--mint); letter-spacing: -0.02em; line-height: 1.15; font-variant-numeric: tabular-nums; }
 .hstat b span { font: inherit; color: inherit; }
-.hstat > span { font-size: 13px; color: rgba(255, 255, 255, 0.85); font-weight: 600; }
+.hstat > span { font-size: 13px; line-height: 1.4; color: rgba(255, 255, 255, 0.85); font-weight: 600; text-wrap: pretty; }
 .hero__cue { position: absolute; bottom: 26px; left: 50%; transform: translateX(-50%); z-index: 2; }
 .hero__cue span { display: block; width: 1.5px; height: 46px; background: linear-gradient(rgba(255,255,255,0.9), transparent); transform-origin: top; }
 
