@@ -56,8 +56,11 @@
       if (strings[key] != null) el.textContent = strings[key];
     });
     document.querySelectorAll("[data-lang-btn]").forEach((b) => {
-      b.classList.toggle("is-active", b.dataset.langBtn === next);
+      const on = b.dataset.langBtn === next;
+      b.classList.toggle("is-active", on);
+      b.setAttribute("aria-pressed", String(on));
     });
+    if (typeof onLangChange === "function") onLangChange();
     try {
       localStorage.setItem("moon-lang", next);
     } catch (_) {}
@@ -74,11 +77,15 @@
   const t = (key) => (dict[lang] && dict[lang][key]) || key;
 
   /* ---------- Interacciones del formulario ---------- */
+  const LIMITS = { weight: [1, 30000], volume: [0.1, 70], value: [0, 5000000] };
   const form = document.getElementById("quoteForm");
   const volumeField = document.getElementById("volumeField");
   const originLabel = document.getElementById("originLabel");
+  const importRow = document.getElementById("importRow");
+  const submitBtn = document.getElementById("quoteSubmit");
   const errorEl = document.getElementById("quoteError");
   const resultEl = document.getElementById("quoteResult");
+  let errorKey = null;
 
   function shipType() {
     return form.querySelector('input[name="ship"]:checked').value;
@@ -86,6 +93,36 @@
   function mode() {
     return form.querySelector('input[name="mode"]:checked').value;
   }
+  function setKey(el, key) {
+    el.dataset.i18n = key;
+    el.textContent = t(key);
+  }
+  function syncMode() {
+    const isExport = mode() === "export";
+    setKey(originLabel, isExport ? "qt.q2x" : "qt.q2");
+    setKey(submitBtn, isExport ? "qt.goX" : "qt.go");
+    importRow.hidden = isExport; /* valor e impuestos solo aplican a importar */
+  }
+  function showError(key, field) {
+    errorKey = key;
+    form.querySelectorAll("[aria-invalid]").forEach((el) => el.removeAttribute("aria-invalid"));
+    if (!key) {
+      errorEl.classList.remove("is-visible");
+      errorEl.textContent = "";
+      return;
+    }
+    errorEl.textContent = t(key);
+    errorEl.classList.add("is-visible");
+    if (field) {
+      field.setAttribute("aria-invalid", "true");
+      field.focus();
+    }
+  }
+  var onLangChange = () => {
+    if (errorKey) errorEl.textContent = t(errorKey);
+    /* un resultado calculado en el otro idioma se recalcula al pedirlo de nuevo */
+    resultEl.classList.remove("is-visible");
+  };
 
   form.addEventListener("change", (e) => {
     if (e.target.name === "ship") {
@@ -94,9 +131,35 @@
       volumeField.querySelector("input").disabled = isFcl;
     }
     if (e.target.name === "mode") {
-      originLabel.textContent = mode() === "export" ? t("qt.q2x") : t("qt.q2");
+      syncMode();
+      resultEl.classList.remove("is-visible");
     }
   });
+  syncMode();
+
+  /* Devuelve el primer dato fuera de rango, o null */
+  function invalidField() {
+    const ship = shipType();
+    const check = (id, required) => {
+      const el = document.getElementById(id);
+      const raw = el.value.trim();
+      if (raw === "") return required ? el : null;
+      const n = Number(raw);
+      const [min, max] = LIMITS[id];
+      return Number.isFinite(n) && n >= min && n <= max ? null : el;
+    };
+    const w = check("weight", true);
+    if (w) return { key: "qt.errWeight", field: w };
+    if (!ship.startsWith("fcl")) {
+      const v = check("volume", ship === "lcl");
+      if (v) return { key: "qt.errVolume", field: v };
+    }
+    if (mode() === "import") {
+      const val = check("value", false);
+      if (val) return { key: "qt.errValue", field: val };
+    }
+    return null;
+  }
 
   /* ---------- Cálculo ---------- */
   function estimate() {
@@ -104,7 +167,7 @@
     const ship = shipType();
     const weight = Number(document.getElementById("weight").value) || 0;
     const volume = Number(document.getElementById("volume").value) || 0;
-    const value = Number(document.getElementById("value").value) || 0;
+    const value = mode() === "import" ? Number(document.getElementById("value").value) || 0 : 0;
     const dest = document.getElementById("dest").value;
 
     const rows = [];
@@ -169,18 +232,63 @@
   const fmt = (n) =>
     "$" + Math.round(n).toLocaleString(lang === "es" ? "es-PE" : "en-US");
 
+  const rangeEl = document.getElementById("resultRange");
+  const rowsEl = document.getElementById("resultRows");
+  const noteEl = document.getElementById("resultNote");
+  const ctaEl = document.getElementById("resultCta");
+  const waEl = document.getElementById("resultWa");
+  const shipNames = () => ({ lcl: "LCL", fcl20: "FCL 20'", fcl40: "FCL 40'HC", air: t("qt.q3d") });
+  const originName = (o) => t({ china: "qt.o1", india: "qt.o2", europa: "qt.o3" }[o]);
+  const waLink = (msg) => "https://wa.me/51918264315?text=" + encodeURIComponent(msg);
+  function show() {
+    resultEl.classList.add("is-visible");
+    const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    resultEl.scrollIntoView({ behavior: calm ? "auto" : "smooth", block: "start" });
+  }
+
   form.addEventListener("submit", (e) => {
     e.preventDefault();
-    const r = estimate();
-    if (r.error) {
-      errorEl.classList.add("is-visible");
+    const bad = invalidField();
+    if (bad) {
+      showError(bad.key, bad.field);
       resultEl.classList.remove("is-visible");
       return;
     }
-    errorEl.classList.remove("is-visible");
+    showError(null);
 
-    document.getElementById("resultRange").textContent = `${fmt(r.low)} – ${fmt(r.high)}`;
-    const rowsEl = document.getElementById("resultRows");
+    /* Exportación: no hay tarifas de exportación aquí, así que no se inventa
+       un precio; se prepara la consulta para WhatsApp. */
+    if (mode() === "export") {
+      const ship = shipType();
+      const weight = Number(document.getElementById("weight").value);
+      const volume = ship.startsWith("fcl") ? 0 : Number(document.getElementById("volume").value) || 0;
+      const origin = form.querySelector('input[name="origin"]:checked').value;
+      resultEl.classList.add("qresult--export");
+      setKey(rangeEl, "qt.xTitle");
+      rowsEl.innerHTML = "";
+      setKey(noteEl, "qt.xNote");
+      setKey(ctaEl, "qt.xCta");
+      waEl.href = waLink(
+        `${t("qt.xMsg")} ${originName(origin)} · ${shipNames()[ship]} · ${weight} kg` +
+          (volume ? ` · ${volume} m³` : "") +
+          ".",
+      );
+      show();
+      return;
+    }
+
+    const r = estimate();
+    if (r.error) {
+      showError("qt.errWeight", document.getElementById("weight"));
+      resultEl.classList.remove("is-visible");
+      return;
+    }
+    resultEl.classList.remove("qresult--export");
+    delete rangeEl.dataset.i18n;
+    setKey(noteEl, "qt.rnote");
+    setKey(ctaEl, "qt.rcta");
+
+    rangeEl.textContent = `${fmt(r.low)} – ${fmt(r.high)}`;
     rowsEl.innerHTML = "";
     for (const [label, amount] of r.rows) {
       const div = document.createElement("div");
@@ -196,24 +304,20 @@
       const div = document.createElement("div");
       div.className = "qresult__row";
       const l = document.createElement("span");
-      l.textContent = "💡 " + r.warning;
+      l.textContent = r.warning;
       div.appendChild(l);
       rowsEl.appendChild(div);
     }
 
     const s = r.summary;
-    const shipNames = { lcl: "LCL", fcl20: "FCL 20'", fcl40: "FCL 40'HC", air: t("qt.q3d") };
-    const msg =
-      `${t("qt.waMsg")} ${mode() === "export" ? t("qt.q1b") : t("qt.q1a")} · ` +
-      `${s.origin.toUpperCase()} · ${shipNames[s.ship]} · ${s.weight} kg` +
-      (s.volume ? ` · ${s.volume} m³` : "") +
-      (s.value ? ` · valor $${s.value}` : "") +
-      ` · ${s.dest === "prov" ? t("qt.q7b") : "Lima"}. ` +
-      `${t("qt.waMsg2")} ${fmt(r.low)}–${fmt(r.high)}.`;
-    document.getElementById("resultWa").href =
-      "https://wa.me/51918264315?text=" + encodeURIComponent(msg);
-
-    resultEl.classList.add("is-visible");
-    resultEl.scrollIntoView({ behavior: "smooth", block: "start" });
+    waEl.href = waLink(
+      `${t("qt.waMsg")} ${t("qt.q1a")} · ` +
+        `${originName(s.origin)} · ${shipNames()[s.ship]} · ${s.weight} kg` +
+        (s.volume ? ` · ${s.volume} m³` : "") +
+        (s.value ? ` · USD ${s.value}` : "") +
+        ` · ${s.dest === "prov" ? t("qt.q7b") : t("qt.q7a")}. ` +
+        `${t("qt.waMsg2")} ${fmt(r.low)}–${fmt(r.high)}.`,
+    );
+    show();
   });
 })();

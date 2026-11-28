@@ -12,8 +12,10 @@
     travesia: { count: 73 },
     llegada: { count: 97 },
   };
+  /* Teléfono en vertical: juego de fotogramas recortado al centro (más ligero) */
+  const isPhone = window.matchMedia("(max-width: 820px) and (orientation: portrait)").matches;
   const FRAME_PATH = (name, i) =>
-    `assets/frames/${name}/f_${String(i + 1).padStart(3, "0")}.jpg`;
+    `assets/frames/${name}${isPhone ? "-m" : ""}/f_${String(i + 1).padStart(3, "0")}.webp`;
 
   const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const hasGsap = typeof gsap !== "undefined" && typeof ScrollTrigger !== "undefined";
@@ -30,7 +32,9 @@
       if (strings[key] != null) el.textContent = strings[key];
     });
     document.querySelectorAll("[data-lang-btn]").forEach((b) => {
-      b.classList.toggle("is-active", b.dataset.langBtn === lang);
+      const on = b.dataset.langBtn === lang;
+      b.classList.toggle("is-active", on);
+      b.setAttribute("aria-pressed", String(on));
     });
     try {
       localStorage.setItem("moon-lang", lang);
@@ -134,26 +138,16 @@
   );
   sceneSections.forEach((s) => loadObserver.observe(s));
 
-  /* ---------- Preloader (rápido: ligado al video del hero) ---------- */
-  const preloader = document.getElementById("preloader");
-  const preloaderBar = document.getElementById("preloaderBar");
-  let revealed = false;
-  function reveal() {
-    if (revealed) return;
-    revealed = true;
-    if (preloaderBar) preloaderBar.style.width = "100%";
-    setTimeout(() => {
-      preloader.classList.add("is-done");
-      startExperience();
-    }, 250);
-  }
+  /* ---------- Video del hero: el póster ya está pintado por CSS ---------- */
   const heroVideo = document.querySelector(".hero__video");
-  if (preloaderBar) preloaderBar.style.width = "55%";
-  if (heroVideo && heroVideo.readyState < 3) {
-    heroVideo.addEventListener("canplay", reveal, { once: true });
-    setTimeout(reveal, 2600);
-  } else {
-    reveal();
+  const conn = navigator.connection;
+  const lite = prefersReduced || (conn && (conn.saveData || /2g/.test(conn.effectiveType || "")));
+  if (heroVideo && !lite) {
+    heroVideo.addEventListener("playing", () => heroVideo.classList.add("is-playing"), {
+      once: true,
+    });
+    heroVideo.src = isPhone ? heroVideo.dataset.srcM : heroVideo.dataset.src;
+    heroVideo.play().catch(() => {});
   }
 
   /* ---------- Videos ambiente ---------- */
@@ -163,6 +157,7 @@
       entries.forEach((entry) => {
         const v = entry.target;
         if (entry.isIntersecting) {
+          if (lite) return;
           if (!v.src && v.dataset.src) v.src = v.dataset.src;
           v.play().catch(() => {});
         } else v.pause();
@@ -184,28 +179,24 @@
   /* ---------- Experiencia ---------- */
   function startExperience() {
     if (!hasGsap || prefersReduced) {
-      /* Fallback estático accesible */
-      document.querySelectorAll("[data-hero-in], [data-stagger]").forEach((el) => {
-        el.style.opacity = "1";
-        el.style.transform = "none";
-      });
-      scrubbers.forEach((sc, section) => {
+      /* Sin movimiento: la página ya es legible tal cual (CSS por defecto);
+         solo se pinta un fotograma fijo en cada escena. */
+      scrubbers.forEach((sc) => {
         sc.load();
         const mid = Math.floor(sc.count / 2);
         const t = setInterval(() => {
           if (sc.nearestLoaded(mid) >= 0) {
-            sc.draw(mid);
+            sc.resize();
+            sc.draw(mid, true);
             clearInterval(t);
           }
         }, 200);
-        section.querySelectorAll(".scene__phase").forEach((ph, i) => {
-          ph.style.position = "relative";
-          ph.style.opacity = i === 0 ? "1" : "0";
-          ph.style.visibility = i === 0 ? "visible" : "hidden";
-        });
       });
       return;
     }
+
+    document.documentElement.classList.add("motion");
+    scrubbers.forEach((sc) => sc.resize());
 
     gsap.registerPlugin(ScrollTrigger);
 
@@ -214,14 +205,31 @@
     gsap.ticker.add((time) => lenis.raf(time * 1000));
     gsap.ticker.lagSmoothing(0);
 
+    const NAV_OFFSET = -64;
     document.querySelectorAll('a[href^="#"]').forEach((a) => {
       a.addEventListener("click", (e) => {
         const target = document.querySelector(a.getAttribute("href"));
         if (target) {
           e.preventDefault();
-          lenis.scrollTo(target, { duration: 1.5 });
+          lenis.scrollTo(target, {
+            duration: 1.2,
+            offset: target.id === "top" ? 0 : NAV_OFFSET,
+            onComplete: () => {
+              /* el foco sigue al salto, para quien navega con teclado */
+              if (target.id !== "top") {
+                target.setAttribute("tabindex", "-1");
+                target.focus({ preventScroll: true });
+              }
+            },
+          });
+          history.replaceState(null, "", a.getAttribute("href"));
         }
       });
+    });
+    /* El foco del teclado nunca cae en algo aún oculto por una entrada */
+    document.addEventListener("focusin", (e) => {
+      const hidden = e.target.closest && e.target.closest("[data-stagger]");
+      if (hidden) gsap.set(hidden, { opacity: 1, y: 0, overwrite: true });
     });
 
     /* Hero: entrada inmediata y elegante */
@@ -327,12 +335,16 @@
     ScrollTrigger.batch("[data-stagger]", {
       start: "top 87%",
       once: true,
-      onEnter: (batch) =>
+      /* solo opacidad (nunca visibility): ocultar un bloque que contiene el
+         foco del teclado lo haría perder */
+      onEnter: (batch) => {
+        const fresh = batch.filter((el) => !el.contains(document.activeElement));
         gsap.fromTo(
-          batch,
-          { y: 48, autoAlpha: 0 },
-          { y: 0, autoAlpha: 1, duration: 0.9, stagger: 0.09, ease: "power3.out" },
-        ),
+          fresh,
+          { y: 48, opacity: 0 },
+          { y: 0, opacity: 1, duration: 0.9, stagger: 0.09, ease: "power3.out" },
+        );
+      },
     });
     gsap.utils
       .toArray(".paper__title, .paper .kicker:not(.kicker--light), .paper__text")
@@ -405,5 +417,25 @@
     });
 
     ScrollTrigger.refresh();
+
+    /* Llegar con #sección (p. ej. desde el cotizador): las escenas fijadas
+       cambian la altura de la página, así que el salto se rehace al final. */
+    const jumpToHash = () => {
+      if (location.hash.length < 2) return;
+      let target = null;
+      try {
+        target = document.querySelector(location.hash);
+      } catch (_) {}
+      if (!target) return;
+      lenis.resize(); /* la altura acaba de cambiar con las escenas fijadas */
+      lenis.scrollTo(target, { immediate: true, offset: NAV_OFFSET, force: true });
+    };
+    jumpToHash();
+    window.addEventListener("load", () => {
+      ScrollTrigger.refresh();
+      jumpToHash();
+    });
   }
+
+  startExperience();
 })();
