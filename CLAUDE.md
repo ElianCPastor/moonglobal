@@ -27,7 +27,7 @@ NO es la producción.
 
 ## Datos de contacto en el sitio
 
-WhatsApp real del negocio: +51 918 264 315 (verificar que ningún placeholder
+WhatsApp real del negocio: +51 927 349 567 (verificar que ningún placeholder
 +51 987 654 321 sobreviva). Correo: operaciones@moonglobalpe.com.
 
 ## Deploy

@@ -239,7 +239,7 @@
   const waEl = document.getElementById("resultWa");
   const shipNames = () => ({ lcl: "LCL", fcl20: "FCL 20'", fcl40: "FCL 40'HC", air: t("qt.q3d") });
   const originName = (o) => t({ china: "qt.o1", india: "qt.o2", europa: "qt.o3" }[o]);
-  const waLink = (msg) => "https://wa.me/51918264315?text=" + encodeURIComponent(msg);
+  const waLink = (msg) => "https://wa.me/51927349567?text=" + encodeURIComponent(msg);
   function show() {
     resultEl.classList.add("is-visible");
     const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
