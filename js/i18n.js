@@ -76,6 +76,8 @@ window.MOON_I18N = {
     "sv.6t": "Carga asegurada",
     "sv.6p": "Protegida de puerta a puerta, para dormir tranquilo.",
     "sv.cta": "Calcula el precio de tu envío →",
+    "sv.more": "Ver cómo funciona",
+    "sv.guide": "Guía: importar desde China",
 
     "c3.k": "CAPÍTULO 3 — LA LLEGADA",
     "c3.a": "Callao a la vista.",
@@ -241,6 +243,8 @@ window.MOON_I18N = {
     "sv.6t": "Insured cargo",
     "sv.6p": "Protected door to door, so you sleep well.",
     "sv.cta": "Calculate your shipping price →",
+    "sv.more": "How it works (in Spanish)",
+    "sv.guide": "Guide: importing from China (in Spanish)",
 
     "c3.k": "CHAPTER 3 — THE ARRIVAL",
     "c3.a": "Callao in sight.",

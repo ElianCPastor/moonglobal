@@ -24,6 +24,12 @@ NO es la producción.
 - `assets/img/logo-mark.png` — logo oficial (transparente, extraído de
   «logo parte 2.png» del usuario)
 - `css/`, `js/`, `tools/`
+- Guías SEO (solo español, sin JS): `importar-desde-china/`, `carga-consolidada-lcl/`,
+  `contenedor-completo-fcl/`, `carga-aerea/`, `agenciamiento-de-aduanas/`. Las genera
+  `python3 tools/build_pages.py` (también `sitemap.xml`): editar el texto allí, no en
+  los `index.html`. Usan rutas absolutas (`/css/...`).
+- `robots.txt` (Cloudflare antepone su bloque gestionado), `llms.txt`, `404.html`,
+  `favicon.ico`.
 
 ## Datos de contacto en el sitio
 
